@@ -5,6 +5,12 @@
 #
 # To add one: find it with `nix search nixpkgs gnomeExtensions.<name>`
 # and add `{ package = <name>; }` below.
+#
+# NixOS 26.11 ships GNOME 51. An extension must declare GNOME 51 support in
+# nixpkgs' gnomeExtensions set; one that does not will fail the build or load
+# as "incompatible". If that happens after a rebuild, comment out just that
+# entry. Check what GNOME thinks of them:
+#   gnome-extensions list --enabled        gnome-extensions info <uuid>
 { pkgs, ... }:
 
 {

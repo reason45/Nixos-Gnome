@@ -2,12 +2,8 @@
 # Bash: aliases, history rules and Fastfetch banner.
 # The prompt itself is configured in starship.nix.
 
-{ host, ... }:
+{ ... }:
 
-let
-  flakeDir = "/etc/nixos";
-  flake = "${flakeDir}#${host}";
-in
 {
   programs.bash = {
     enable = true;
@@ -23,17 +19,20 @@ in
       "..." = "cd ../..";
 
       # NixOS: rebuild
-      rebuild       = "sudo nixos-rebuild switch --flake ${flake}";
-      rebuild-boot  = "sudo nixos-rebuild boot --flake ${flake}";
-      rebuild-test  = "sudo nixos-rebuild test --flake ${flake}";
-      rebuild-check = "nixos-rebuild build --flake ${flake}";
+      # Reads /etc/nixos/configuration.nix, nixpkgs from the `nixos` channel.
+      rebuild       = "sudo nixos-rebuild switch";
+      rebuild-boot  = "sudo nixos-rebuild boot";
+      rebuild-test  = "sudo nixos-rebuild test";
+      rebuild-check = "nixos-rebuild dry-build"; # evaluate + show what would build
+      # Fetch the newest packages of every channel (nixos + home-manager), then switch.
+      upgrade       = "sudo nixos-rebuild switch --upgrade-all";
 
       # NixOS: cleanup
       clean = "sudo nix-collect-garbage -d";
 
       reset-generation = ''
         sudo rm -rf -- /nix/var/nix/profiles/system-* &&
-        sudo nixos-rebuild boot --flake ${flake}
+        sudo nixos-rebuild boot
       '';
 
       optimise = "sudo nix-store --optimise";
@@ -68,6 +67,7 @@ in
       "rebuild-boot"
       "rebuild-test"
       "rebuild-check"
+      "upgrade"
       "clean"
       "reset-generation"
       "optimise"

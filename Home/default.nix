@@ -13,5 +13,6 @@
   ];
 
   # Like system.stateVersion: keep at the release you first used. Don't bump.
-  home.stateVersion = "26.05";
+  # 26.11 = the release this install started on.
+  home.stateVersion = "26.11";
 }

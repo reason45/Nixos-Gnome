@@ -6,12 +6,12 @@
 # the only folder in System/ that differs per branch.
 #
 # To disable a feature, comment out its line. To add one, create the file and
-# list it here (remember `git add` — flakes only see tracked files).
+# list it here.
 { ... }:
 {
   imports = [
     # ── core: the basics every NixOS machine needs
-    ./core/boot.nix # bootloader (limine) + quiet boot splash
+    ./core/boot.nix # bootloader (systemd-boot) + quiet boot splash
     ./core/nix.nix # nix settings, garbage collection (nh), store optimise
     ./core/locale.nix # timezone, language, hardware clock
     ./core/users.nix # your login account

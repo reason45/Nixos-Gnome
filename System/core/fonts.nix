@@ -3,8 +3,8 @@
 { pkgs, lib, ... }:
 let
   # Helper: wrap a local font file (kept in ../../Assets/fonts) as a font package.
-  # Works for .ttf and .otf. The files must exist and be `git add`ed,
-  # or the flake build fails.
+  # Works for .ttf and .otf. The files must exist in Assets/fonts,
+  # or the build fails.
   localFont = name: file:
     let
       fileName = baseNameOf file;

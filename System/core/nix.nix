@@ -11,10 +11,10 @@
   documentation.nixos.enable = false;
 
   nix.settings = {
-    # `nix ...` commands and flakes are still "experimental" flags in Nix,
-    # but this whole config depends on them.
-    experimental-features = [ "nix-command" "flakes" ];
-    warn-dirty = false; # hide "git tree is dirty" warnings
+    # The `nix ...` CLI (nix search, nix shell, ...) is still an "experimental"
+    # flag in Nix. Flakes are intentionally NOT enabled: this config is built
+    # from channels with plain `nixos-rebuild`.
+    experimental-features = [ "nix-command" ];
 
     # Keep big rebuilds from running out of memory on an 8 GB machine.
     cores = 4; # CPU threads per build job

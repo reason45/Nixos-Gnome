@@ -1,5 +1,8 @@
 # ── Home/desktop/gnome/night-theme-switcher.nix ─────────────────────────────
-# Night Theme Switcher v82 + User Themes extension.
+# Night Theme Switcher + User Themes extension (GNOME 51 / NixOS 26.11).
+# The dconf keys below follow Night Theme Switcher v82's schema. If nixpkgs
+# 26.11 ships a newer major version and the sunrise/sunset commands stop firing,
+# compare with:  dconf dump /org/gnome/shell/extensions/nightthemeswitcher/
 #   Sunrise: Orchis-Light + Tela
 #   Sunset:  Orchis-Dark  + Tela-dark
 

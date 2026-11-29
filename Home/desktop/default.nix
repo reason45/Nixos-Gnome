@@ -4,7 +4,6 @@
 { ... }:
 {
   imports = [
-    ./gnome/mimeapps.nix # "open with" defaults per file type
     ./gnome/services.nix # random wallpaper + auto light/dark theme
     ./gnome/extensions.nix # Shell extensions
     ./gnome/input.nix # touchpad, NumLock, keyboard layouts

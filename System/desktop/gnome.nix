@@ -1,12 +1,13 @@
 # ── System/desktop/gnome.nix ───────────────────────────────────────────────
-# GNOME session + GDM. User-level GNOME settings live in Home/desktop/gnome/.
+# GNOME session + GDM (GNOME 51 on NixOS 26.11).
+# User-level GNOME settings live in Home/desktop/gnome/.
 { pkgs, lib, user, ... }:
 {
   services.displayManager.gdm.enable = true; # graphical login screen (Wayland)
   services.desktopManager.gnome.enable = true; # the GNOME desktop itself
   
   # Enable autologin
-services.displayManager.autoLogin = {
+  services.displayManager.autoLogin = {
     enable = true;
     user = "${user}";
   };
