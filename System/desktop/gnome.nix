@@ -1,15 +1,12 @@
-# ── System/desktop/gnome.nix ───────────────────────────────────────────────
-# GNOME session + GDM (GNOME 51 on NixOS 26.11).
-# User-level GNOME settings live in Home/desktop/gnome/.
-{ pkgs, lib, user, ... }:
+{ pkgs, lib, ... }:
 {
-  services.displayManager.gdm.enable = true; # graphical login screen (Wayland)
-  services.desktopManager.gnome.enable = true; # the GNOME desktop itself
+  services.displayManager.gdm.enable = true;
+  services.desktopManager.gnome.enable = true; 
   
   # Enable autologin
   services.displayManager.autoLogin = {
     enable = true;
-    user = "${user}";
+    user = "sanzay";
   };
 
   # Core apps we don't want.
@@ -28,11 +25,8 @@
   ];
 
   environment.systemPackages = with pkgs; [
-    bibata-cursors # system-wide so both GDM and the user session can use it
+    bibata-cursors
   ];
-
-  # Login-screen cursor: GDM can't see the user's settings.
-  # (Keep in sync with the cursor in Home/desktop/gnome/app-settings.nix.)
   programs.dconf.profiles.gdm.databases = [
     {
       settings."org/gnome/desktop/interface" = {

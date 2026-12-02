@@ -1,5 +1,3 @@
-# ── Home/desktop/gnome/shell.nix ────────────────────────────────────────────
-# GNOME Shell, sound, and privacy/housekeeping.
 
 { lib, ... }:
 

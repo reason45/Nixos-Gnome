@@ -1,4 +1,3 @@
-# ── Home/core/xdg.nix ───────────────────────────────────────────────────────
 # XDG user folders and the sidebar bookmarks of GTK file dialogs (Nautilus,
 # Firefox and portal dialogs). "Open with" defaults are left to GNOME.
 { config, lib, ... }:

@@ -1,10 +1,4 @@
-# ── Home/desktop/gnome/services.nix ─────────────────────────────────────────
-# User services (systemd --user): random wallpaper rotation. Inspect with:
-#   systemctl --user list-timers          (shows the next wallpaper change)
-#   journalctl --user -u random-wallpaper (logs if the wallpaper doesn't change)
-#
-# Dark/light theme switching is handled by the Night Theme Switcher extension
-# (see extensions.nix and app-settings.nix).
+
 { config, pkgs, ... }:
 
 let
@@ -12,8 +6,7 @@ let
   wallpaperDir = "${config.home.homeDirectory}/Pictures/Wallpapers";
 
   # ── Script: pick a random wallpaper ───────────────────────────────────────
-  # (Plain bash. Inside this Nix string, a literal bash `${` is written
-  # `''${` — that is a Nix escape, not a typo.)
+
   randomWallpaper = pkgs.writeShellScript "random-wallpaper" ''
     set -euo pipefail
 

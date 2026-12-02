@@ -104,7 +104,7 @@ sudo nix-channel --update
 
 | Area | Configuration | File |
 |---|---|---|
-| Theme | Orchis Light/Dark, Tela/Tela-dark; Night Theme Switcher flips them at sunrise/sunset | `appearance.nix`, `night-theme-switcher.nix` |
+| Theme | Colloid-Light/Colloid-Dark (GTK + icons); Night Theme Switcher flips them at sunrise/sunset | `appearance.nix`, `night-theme-switcher.nix` |
 | Cursor | Bibata-Modern-Ice, size 24; also configured for GDM | `appearance.nix`, `System/desktop/gnome.nix` |
 | Fonts | Inter UI, JetBrainsMono Nerd Font terminal; Noto, emoji, CJK, Office-compatible and local Nepali fonts | `System/core/fonts.nix`, `appearance.nix` |
 | Dock | Dash to Dock, fixed 30% opacity, Trash hidden; Firefox, Files, Console, Text Editor, System Monitor pinned | `dash-to-dock.nix`, `shell.nix` |
@@ -125,7 +125,7 @@ Installed and enabled declaratively in `Home/desktop/gnome/extensions.nix`:
 - **Dash to Dock** — configurable application dock.
 - **AppIndicator** — tray icons for compatible applications.
 - **Night Theme Switcher** — light/dark switching at sunrise and sunset.
-- **User Themes** — allows the Orchis GNOME Shell theme.
+- **User Themes** — allows the Colloid GNOME Shell theme.
 
 ### Firefox
 

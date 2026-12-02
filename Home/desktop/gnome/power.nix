@@ -1,5 +1,3 @@
-# ── Home/desktop/gnome/power.nix ────────────────────────────────────────────
-# Idle, lock, suspend and night light.
 { lib, ... }:
 {
   dconf.settings = {

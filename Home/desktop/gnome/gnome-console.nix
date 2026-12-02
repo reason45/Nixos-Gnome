@@ -1,6 +1,8 @@
 
-{ config, lib, pkgs, ... }:
-
+{ lib, ... }:
+let
+  g = lib.hm.gvariant;
+in
 {
   dconf.settings = {
     "org/gnome/Console" = {
@@ -13,7 +15,7 @@
       font-scale = 1.0;
 
       # Scrolling
-      scrollback-lines = 10000;
+      scrollback-lines = g.mkInt64 10000;
       ignore-scrollback-limit = false;
 
       # Alerts

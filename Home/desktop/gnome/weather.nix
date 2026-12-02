@@ -1,9 +1,4 @@
-# ── Home/desktop/gnome/weather.nix ──────────────────────────────────────────
-# Weather location: Butwal, Nepal.
-# Coordinates are in radians, as required by GNOME Weather.
-
 { lib, ... }:
-
 let
   g = lib.hm.gvariant;
 

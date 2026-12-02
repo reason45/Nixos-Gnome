@@ -1,14 +1,8 @@
-# ── Home/core/shell/bash.nix ────────────────────────────────────────────────
-# Bash: aliases, history rules and Fastfetch banner.
-# The prompt itself is configured in starship.nix.
-
 { ... }:
-
 {
   programs.bash = {
     enable = true;
-
-    # ── Aliases ─────────────────────────────────────────────────────────────
+    # Aliases
     shellAliases = {
       # Everyday
       ls = "ls --color=auto";
@@ -19,37 +13,28 @@
       "..." = "cd ../..";
 
       # NixOS: rebuild
-      # Reads /etc/nixos/configuration.nix, nixpkgs from the `nixos` channel.
       rebuild       = "sudo nixos-rebuild switch";
       rebuild-boot  = "sudo nixos-rebuild boot";
       rebuild-test  = "sudo nixos-rebuild test";
       rebuild-check = "nixos-rebuild dry-build"; # evaluate + show what would build
-      # Fetch the newest packages of every channel (nixos + home-manager), then switch.
       upgrade       = "sudo nixos-rebuild switch --upgrade-all";
 
       # NixOS: cleanup
       clean = "sudo nix-collect-garbage -d";
-
       reset-generation = ''
         sudo rm -rf -- /nix/var/nix/profiles/system-* &&
         sudo nixos-rebuild boot
       '';
-
       optimise = "sudo nix-store --optimise";
     };
 
-    # ── History ─────────────────────────────────────────────────────────────
+    #History
     historyControl = [
       "ignoredups"
       "ignorespace"
       "erasedups"
     ];
 
-    # Unlimited history.
-    historySize = -1;
-    historyFileSize = -1;
-
-    # Not stored in history: aliases and git commands.
     historyIgnore = [
       # Everyday aliases
       "ls"
@@ -71,20 +56,7 @@
       "clean"
       "reset-generation"
       "optimise"
-
-      # Git
-      "git"
-      "git *"
     ];
-
-    # ── Fastfetch ───────────────────────────────────────────────────────────
-    initExtra = ''
-      if [[ $- == *i* ]]; then
-        fastfetch
-      fi
-    '';
   };
-
-  # ── Default editor ────────────────────────────────────────────────────────
-  home.sessionVariables.EDITOR = "nano";
+  home.sessionVariables.EDITOR = "nano"; #Default Editor Nano
 }

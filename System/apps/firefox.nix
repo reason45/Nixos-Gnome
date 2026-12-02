@@ -1,16 +1,3 @@
-# ── System/apps/firefox.nix ────────────────────────────────────────────────
-# Firefox, system-wide via NixOS and Mozilla enterprise policies.
-#
-# Personal desktop configuration:
-# - Privacy-conscious defaults without aggressive hardening.
-# - User-adjustable preferences (Status = "default").
-# - Strict Enhanced Tracking Protection by default.
-# - HTTPS-Only Mode enabled by default, but user can disable it.
-# - Clear browsing and form history on exit; preserve cookies and sessions.
-# - Bitwarden and uBlock Origin installed normally, not force-managed.
-#
-# After rebuilding, inspect about:policies and about:config.
-
 { ... }:
 {
   programs.firefox = {
@@ -61,7 +48,7 @@
         SponsoredTopSites = false;
         SponsoredStories = false;
         Stories = false;
-        Locked = false;
+        Locked = true;
       };
 
       # ── HTTPS-Only Mode ──────────────────────────────────────────────────
@@ -71,7 +58,7 @@
       Permissions = {
         Notifications = {
           BlockNewRequests = true;
-          Locked = false;
+          Locked = true;
         };
       };
 
@@ -80,7 +67,7 @@
       AIControls = {
         Default = {
           Value = "blocked";
-          Locked = false;
+          Locked = true;
         };
         Translations = {
           Value = "blocked";
@@ -88,27 +75,27 @@
         };
         PDFAltText = {
           Value = "blocked";
-          Locked = false;
+          Locked = true;
         };
         SmartTabGroups = {
           Value = "blocked";
-          Locked = false;
+          Locked = true;
         };
         LinkPreviewKeyPoints = {
           Value = "blocked";
-          Locked = false;
+          Locked = true;
         };
         SidebarChatbot = {
           Value = "blocked";
-          Locked = false;
+          Locked = true;
         };
         SmartWindow = {
           Value = "blocked";
-          Locked = false;
+          Locked = true;
         };
         SpeechRecognition = {
           Value = "blocked";
-          Locked = false;
+          Locked = true;
         };
       };
 
@@ -118,14 +105,14 @@
         "{446900e4-71c2-419f-a6a7-df9c091e268b}" = {
           install_url =
             "https://addons.mozilla.org/firefox/downloads/latest/bitwarden-password-manager/latest.xpi";
-          installation_mode = "normal_installed";
+          installation_mode = "force_installed";
         };
 
         # uBlock Origin
         "uBlock0@raymondhill.net" = {
           install_url =
             "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi";
-          installation_mode = "normal_installed";
+          installation_mode = "force_installed";
         };
       };
     };

@@ -1,12 +1,3 @@
-# ── System/default.nix ──────────────────────────────────────────────────────
-# Index of all SYSTEM modules (these run as root, system-wide).
-# Per-user settings live in ../Home instead.
-#
-# Everything here is shared by all desktop branches EXCEPT ./desktop, which is
-# the only folder in System/ that differs per branch.
-#
-# To disable a feature, comment out its line. To add one, create the file and
-# list it here.
 { ... }:
 {
   imports = [
