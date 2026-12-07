@@ -1,5 +1,5 @@
-# XDG user folders and the sidebar bookmarks of GTK file dialogs (Nautilus,
-# Firefox and portal dialogs). "Open with" defaults are left to GNOME.
+# XDG user folders and the sidebar bookmarks of GTK file dialogs (Firefox and
+# portal dialogs). "Open with" defaults live in Home/desktop/niri/mimeapps.nix.
 { config, lib, ... }:
 let
   home = config.home.homeDirectory;

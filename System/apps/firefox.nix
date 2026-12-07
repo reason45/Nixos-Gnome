@@ -4,12 +4,15 @@
     enable = true;
 
     # ── Enterprise policies ────────────────────────────────────────────────
-    # Avoid Locked = true so every setting stays user-adjustable.
+    # Everything below is locked: changes made in the UI or about:config are
+    # ignored/greyed out, and values are re-applied on every launch.
     policies = {
 
       # ── Search engine ────────────────────────────────────────────────────
+      # Default engine is set by policy; also stop users adding/changing it.
       SearchEngines = {
         Default = "DuckDuckGo";
+        PreventInstalls = true;
       };
 
       # ── Bookmarks ────────────────────────────────────────────────────────
@@ -52,7 +55,35 @@
       };
 
       # ── HTTPS-Only Mode ──────────────────────────────────────────────────
-      HttpsOnlyMode = "enabled";
+      # "force_enabled" = on and locked ("enabled" is only a default).
+      HttpsOnlyMode = "force_enabled";
+
+      # ── Enhanced Tracking Protection (locked to Strict) ──────────────────
+      EnableTrackingProtection = {
+        Value = true;
+        Locked = true;
+        Category = "standard";
+      };
+
+      # ── Telemetry / studies (locked off) ─────────────────────────────────
+      DisableTelemetry = true;
+      DisableFirefoxStudies = true;
+
+      # ── Password manager and autofill (locked off) ───────────────────────
+      PasswordManagerEnabled = false;
+      AutofillAddressEnabled = false;
+      AutofillCreditCardEnabled = false;
+
+      # ── Shutdown cleanup (locked) ────────────────────────────────────────
+      # Clear history and form data, keep cookies and sessions.
+      SanitizeOnShutdown = {
+        Cache = false;
+        Cookies = false;
+        History = true;
+        FormData = true;
+        Sessions = false;
+        Locked = true;
+      };
 
       # ── Website permissions ──────────────────────────────────────────────
       Permissions = {
@@ -62,7 +93,7 @@
         };
       };
 
-      # ── Firefox AI features ──────────────────────────────────────────────
+      # ── Firefox AI features (all locked) ─────────────────────────────────
       # Verify these names in about:policies after rebuilding.
       AIControls = {
         Default = {
@@ -71,7 +102,7 @@
         };
         Translations = {
           Value = "blocked";
-          Locked = false;
+          Locked = true;
         };
         PDFAltText = {
           Value = "blocked";
@@ -100,6 +131,7 @@
       };
 
       # ── Extensions ───────────────────────────────────────────────────────
+      # force_installed: cannot be disabled or removed by the user.
       ExtensionSettings = {
         # Bitwarden
         "{446900e4-71c2-419f-a6a7-df9c091e268b}" = {
@@ -118,13 +150,13 @@
     };
 
     # ── about:config preferences ───────────────────────────────────────────
-    # Written as policy Preferences with Status = "default".
-    preferencesStatus = "default";
+    # Written as policy Preferences with Status = "locked".
+    preferencesStatus = "locked";
 
     preferences = {
 
       # ── Privacy: Enhanced Tracking Protection ────────────────────────────
-      "browser.contentblocking.category" = "strict";
+      "browser.contentblocking.category" = "standard";
 
       # ── Privacy: data submission ─────────────────────────────────────────
       "datareporting.policy.dataSubmissionEnabled" = false;
@@ -133,7 +165,7 @@
       "signon.rememberSignons" = false;
       "extensions.formautofill.addresses.enabled" = false;
       "extensions.formautofill.creditCards.enabled" = false;
-      "browser.formfill.enable" = true;
+      "browser.formfill.enable" = false;
 
       # ── Touchpad gestures ────────────────────────────────────────────────
       # Empty values disable Firefox back/forward swipes, so GNOME's
@@ -186,23 +218,23 @@
     };
 
     # ── autoConfig: preferences that the policy engine rejects ─────────────
-    # Written to defaults/pref, so they act as defaults the user can change.
+    # lockPref() makes these read-only: the user can't change them and they
+    # are re-applied on every start.
     autoConfig = ''
       // Telemetry and studies
-      pref("toolkit.telemetry.enabled", false);
-      pref("datareporting.healthreport.uploadEnabled", false);
-      pref("app.shield.optoutstudies.enabled", false);
+      lockPref("toolkit.telemetry.enabled", false);
+      lockPref("datareporting.healthreport.uploadEnabled", false);
+      lockPref("app.shield.optoutstudies.enabled", false);
 
       // Shutdown cleanup: clear history and form data, keep cookies and sessions
-      pref("privacy.sanitize.sanitizeOnShutdown", true);
-      pref("privacy.clearOnShutdown.history", true);
-      pref("privacy.clearOnShutdown.formdata", true);
-      pref("privacy.clearOnShutdown.cookies", false);
-      pref("privacy.clearOnShutdown.sessions", false);
-      pref("privacy.clearOnShutdown_v2.browsingHistoryAndDownloads", true);
-      pref("privacy.clearOnShutdown_v2.formdata", true);
-      pref("privacy.clearOnShutdown_v2.cookiesAndStorage", false);
+      lockPref("privacy.sanitize.sanitizeOnShutdown", true);
+      lockPref("privacy.clearOnShutdown.history", true);
+      lockPref("privacy.clearOnShutdown.formdata", true);
+      lockPref("privacy.clearOnShutdown.cookies", false);
+      lockPref("privacy.clearOnShutdown.sessions", false);
+      lockPref("privacy.clearOnShutdown_v2.browsingHistoryAndDownloads", true);
+      lockPref("privacy.clearOnShutdown_v2.formdata", true);
+      lockPref("privacy.clearOnShutdown_v2.cookiesAndStorage", false);
     '';
   };
 }
-

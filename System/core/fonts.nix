@@ -27,7 +27,7 @@ in
       # prompt (Home/core/shell/starship.nix), e.g. the NixOS snowflake and git branch icons).
       nerd-fonts.meslo-lg
       nerd-fonts.jetbrains-mono
-      inter # the UI font (GNOME interface, see Home/desktop/gnome/app-settings.nix)
+      inter # the UI font (DMS and GTK apps, see Home/desktop/dms/settings.json)
 
       # Office compatibility (metric-compatible with Microsoft fonts) so
       # .docx/.xlsx files opened in LibreOffice keep their layout.

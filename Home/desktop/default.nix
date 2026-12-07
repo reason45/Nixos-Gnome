@@ -1,19 +1,12 @@
 # ── Home/desktop/default.nix ────────────────────────────────────────────────
-# GNOME user session. This folder is branch-owned: it is the only part of Home/
-# that differs between the gnome, kde and niri-noctalia branches.
+# niri + DMS user session. Branch-owned: replaces Home/desktop/gnome/*.
 { ... }:
 {
   imports = [
-    ./gnome/services.nix # random wallpaper + auto light/dark theme
-    ./gnome/extensions.nix # Shell extensions
-    ./gnome/input.nix # touchpad, NumLock, keyboard layouts
-    ./gnome/power.nix # lock, suspend, night light
-    ./gnome/appearance.nix # theme packages, fonts, cursor
-    ./gnome/night-theme-switcher.nix # sunrise/sunset light-dark switching
-    ./gnome/shell.nix # favorite apps, sound, privacy
-    ./gnome/dash-to-dock.nix # dock transparency
-    ./gnome/text-editor.nix # GNOME Text Editor
-    ./gnome/weather.nix # Butwal location
-    ./gnome/gnome-console.nix #Console settings
+    ./niri/niri.nix # live links: niri config.kdl + DMS settings
+    ./niri/apps.nix # the few apps niri does not bring (terminal, viewers, mpv)
+    ./niri/mimeapps.nix # "open with" defaults per file type
+    ./niri/hidden-apps.nix # launcher entries to hide
+    ./niri/gnome-apps.nix # GNOME app preferences kept (text editor, privacy)
   ];
 }

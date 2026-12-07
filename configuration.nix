@@ -7,7 +7,8 @@
   ];
   networking.hostName = "latitude-5410";
   
-  # Keyboard layout (GNOME Wayland reads this as its default layout).
+  # Default keyboard layout (TTY and login). niri has its own layout in
+  # Home/desktop/niri/config.kdl; Nepali is switched by fcitx5 (Ctrl+Space).
   services.xserver.xkb = {
     layout = "us";
     variant = "";

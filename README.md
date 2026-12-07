@@ -1,3 +1,22 @@
+# NixOS 26.11: niri + Dux Modular Shell
+
+> **Desktop = niri + Dux Modular Shell (DMS).** This section supersedes every
+> GNOME mention further down (extensions, dock, ibus, GDM). Apply notes:
+> `APPLY-niri-dms.md`.
+
+| Part | Where |
+| --- | --- |
+| niri (compositor) + lid handling | `System/desktop/niri.nix`, `Home/desktop/niri/config.kdl` |
+| Shell, greeter, search, calendar, files | `System/desktop/dux.nix` |
+| DMS settings (live links into this repo) | `Home/desktop/dms/*.json`, linked by `Home/desktop/niri/niri.nix` |
+| Input method (Nepali) | `System/desktop/fcitx5.nix` (Ctrl+Space) |
+| Default apps | `Home/desktop/niri/mimeapps.nix` |
+
+The out-of-store links need the repo to be writable by your user:
+`sudo chown -R sanzay /etc/nixos`.
+
+---
+
 # NixOS · GNOME configuration
 
 A declarative NixOS configuration for a Dell Latitude 5410, using GNOME and
