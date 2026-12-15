@@ -14,18 +14,18 @@
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/disk/by-uuid/c64f6050-5931-464c-aead-5e3bd0e58865";
+    { device = "/dev/disk/by-uuid/be328013-36dd-446e-b2ad-11fa6e2a879c";
       fsType = "ext4";
     };
 
   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/648D-64F9";
+    { device = "/dev/disk/by-uuid/429E-56E0";
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
     };
 
   fileSystems."/home" =
-    { device = "/dev/disk/by-uuid/e7c5ce52-ad37-478c-a0d9-66e579412f0c";
+    { device = "/dev/disk/by-uuid/064303e5-236a-44c0-89a2-4a64a17f1b08";
       fsType = "ext4";
     };
 
